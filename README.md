@@ -4,10 +4,10 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A050FF" alt="MIT"/></a>
-  <a href="https://github.com/wcy4213/voiceover-motion-video/stargazers"><img src="https://img.shields.io/github/stars/wcy4213/voiceover-motion-video?style=flat&color=F9F339" alt="stars"/></a>
-  <img src="https://img.shields.io/badge/Remotion-4.0.438-6F00FF" alt="Remotion"/>
-  <img src="https://img.shields.io/badge/Claude%20Code-skill-1D0038" alt="Claude Code skill"/>
-  <img src="https://img.shields.io/badge/shipped-44%20videos%20%2F%209%20weeks-2ebd85" alt="44 videos"/>
+  <a href="https://github.com/wcy4213/voiceover-motion-video/stargazers"><img src="https://img.shields.io/github/stars/wcy4213/voiceover-motion-video?style=flat&color=C7B5FA" alt="stars"/></a>
+  <img src="https://img.shields.io/badge/Remotion-4.0.438-6E4DE2" alt="Remotion"/>
+  <img src="https://img.shields.io/badge/Claude%20Code-skill-143CBE" alt="Claude Code skill"/>
+  <img src="https://img.shields.io/badge/shipped-66%20videos%20%2F%2018%20weeks-2ebd85" alt="66 videos"/>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
   <a href="#what-it-made">Showcase</a> · <a href="#quick-start">Quick start</a> · <a href="#seven-visual-skins">Skins</a> · <a href="#motionkit">Engine</a> · <a href="#knowledge-films-no-voiceover">Knowledge films</a> · <a href="agent/SKILL.md">Agent docs</a>
 </p>
 
-**video-agent** is one Claude Code agent for the whole short-video pipeline: script → voiceover → an explicit *decision layer* (format × visual skin × technique × per-line shot grammar) → text storyboard you approve → deterministic Remotion scenes → pacing / cover-dedupe / art-direction QA → render → publish kit → retention-curve feedback. It shipped 44 finance explainers in 9 weeks on Douyin and Xiaohongshu. Code is language-agnostic; the agent docs are in Chinese (the account it was built for is Chinese).
+**video-agent** is one Claude Code agent for the whole short-video pipeline: script → voiceover → an explicit *decision layer* (format × visual skin × technique × per-line shot grammar) → text storyboard you approve → deterministic Remotion scenes → pacing / cover-dedupe / art-direction QA → render → publish kit → retention-curve feedback. It shipped 66 finance explainers in 18 weeks on Douyin and Xiaohongshu. Code is language-agnostic; the agent docs are in Chinese (the account it was built for is Chinese).
 
 <table>
 <tr>
@@ -61,12 +61,12 @@ REMOTION_ENTRY_POINT=./skins/_showcase/index.jsx npx remotion still ./skins/_sho
 
 ## What it made
 
-<p align="center"><img src="assets/cover_wall.jpg" alt="44 covers" width="100%"/></p>
-<p align="center"><sub>Frame 0 of all 44 videos (frame 0 is the cover). The two blank purple tiles top-left are the July openings that got the account throttled for "batch-published homogeneous content" — the first-frame rules, cover dedupe and skin rotation all come from that.</sub></p>
+<p align="center"><img src="assets/cover_wall.jpg" alt="66 covers" width="100%"/></p>
+<p align="center"><sub>Frame 0 of all 66 videos (frame 0 is the cover). The two blank purple tiles top-left are the July openings that got the account throttled for "batch-published homogeneous content" — the first-frame rules, cover dedupe and skin rotation all come from that.</sub></p>
 
 <p align="center"><img src="assets/dashboard.png" alt="dashboard" width="100%"/></p>
 
-Creator-dashboard snapshot as of 2026-10-07 (plays are back-end plays, not the public counter). Same account, same pipeline: the **education line out-pulls the hot-take line 21×** in median Douyin plays (9,212 vs 437). The videos that blew up all share "one counter-intuitive number + a historical pattern"; Xiaohongshu only rewards "a page worth saving". The full 44-row table with links and per-platform numbers is in the [Chinese README](README.zh-CN.md#44-支成片) and [`assets/videos.json`](assets/videos.json).
+Creator-dashboard snapshot as of 2026-11-29 (plays are back-end plays, not the public counter). Same account, same pipeline: the **education line out-pulls the hot-take line 8×** in median Douyin plays (8,035 vs 996). The videos that blew up all share "one counter-intuitive number + a historical pattern"; Xiaohongshu only rewards "a page worth saving". From October the openings moved to 3D hero shots (12 videos, median 1,762) and real footage (6 videos, median 764). Neither caught the September notebook skin (11 videos, median 11,949), but that batch was almost all education topics, so the gap is more about topic than look. The full 66-row table with links and per-platform numbers is in the [Chinese README](README.zh-CN.md#66-支成片) and [`assets/videos.json`](assets/videos.json).
 
 ### Knowledge films (no voiceover)
 
@@ -133,7 +133,7 @@ Every module has a renderable demo under `motionkit/demo-*`. Everything is frame
 | Ships skins + components | 7 skins, 40+ components, 3D, SFX | — | 180 registry blocks | — |
 | QA on the rendered file | pacing, cover dedupe, retention curve | — | lint / check | quality gates |
 | Platform compliance baked in | CN platforms (no trading demos, no fake celebrities, no money visuals) + ad-review rules | — | — | — |
-| Evidence | 44 shipped videos with platform metrics in-repo | — | showcase | showcase |
+| Evidence | 66 shipped videos with platform metrics in-repo | — | showcase | showcase |
 | License | MIT | Remotion license | Apache-2.0 | AGPL-3.0 |
 
 We use `remotion-dev/skills` ourselves (pinned to the commit matching Remotion 4.0.438) and borrowed motion doctrine from HyperFrames, motionmaxxing, video-shotcraft and LottieFiles — credited below. This repo is the layer above them: *which* video to make and *how to judge the result*.
@@ -150,7 +150,7 @@ We use `remotion-dev/skills` ourselves (pinned to the commit matching Remotion 4
 
 ## A note from the author
 
-This started as one skill that turned an MP3 into a motion-graphics video. Nine weeks and 44 videos later the hard part was never the rendering — it was deciding what each video should be, keeping consecutive videos from looking the same, and finding out *from the data* what actually held viewers. Everything in `agent/` is the written-down version of those arguments: rules carry the date they were learned. The repository is the public version of a live production line, so some internal files (the dated rejection log, script corpora, vendor docs, licensed fonts) are not distributed; `agent/rules/requirements.md` explains what is missing and why.
+This started as one skill that turned an MP3 into a motion-graphics video. Eighteen weeks and 66 videos later the hard part was never the rendering — it was deciding what each video should be, keeping consecutive videos from looking the same, and finding out *from the data* what actually held viewers. Everything in `agent/` is the written-down version of those arguments: rules carry the date they were learned. The repository is the public version of a live production line, so some internal files (the dated rejection log, script corpora, vendor docs, licensed fonts) are not distributed; `agent/rules/requirements.md` explains what is missing and why.
 
 ## Repository
 
@@ -158,7 +158,7 @@ This started as one skill that turned an MP3 into a motion-graphics video. Nine 
 agent/        Claude Code skill — SKILL.md entry · decide.md · craft/ (formats · retention · art-direction · skins · fonts-license) · pipelines/ · script/ · scripts/
 motionkit/    shared components + demos          skins/      7 contract skins + _showcase
 kfilm/        knowledge-film engine + 3 films    public/     OFL fonts · synthesized SFX · brand logos
-template/     minimal standalone Remotion project (v1 example)       assets/   README images · 44 covers · videos.json
+template/     minimal standalone Remotion project (v1 example)       assets/   README images · 66 covers · videos.json
 ```
 
 ## Changelog
