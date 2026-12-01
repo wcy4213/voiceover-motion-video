@@ -150,7 +150,7 @@
 ## 横屏知识短片（无口播）
 
 <table><tr>
-<td><img src="assets/kfilm/37%法则_封面_1920x1080.jpg" width="100%"/><br/><sub><b>《37% 法则》</b> 看多少家公司，才该下手（最优停止，Flood 1949 → Chow 等 1964）</sub></td>
+<td><img src="assets/kfilm/37%25法则_封面_1920x1080.jpg" width="100%"/><br/><sub><b>《37% 法则》</b> 看多少家公司，才该下手（最优停止，Flood 1949 → Chow 等 1964）</sub></td>
 <td><img src="assets/kfilm/幸存者偏差_封面_1920x1080.jpg" width="100%"/><br/><sub><b>《幸存者偏差》</b> 榜单上的基金，都是飞回来的飞机（Wald 1943 · SPIVA 2024：20 年只有 33% 存活）</sub></td>
 <td><img src="assets/kfilm/利率的形状_封面_1920x1080.jpg" width="100%"/><br/><sub><b>《利率的形状》</b> 1694 → 2026 九个节点（英格兰银行 8% → 沃尔克 20% → 零利率 → 3.75–4%）</sub></td>
 </tr></table>

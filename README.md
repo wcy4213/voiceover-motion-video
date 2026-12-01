@@ -119,7 +119,7 @@ Creator-dashboard snapshot as of 2026-11-29 (plays are back-end plays, not the p
 ### Knowledge films (no voiceover)
 
 <table><tr>
-<td><img src="assets/kfilm/37%法则_封面_1920x1080.jpg" width="100%"/><br/><sub><b>The 37% rule</b> — how many companies to look at before you decide (optimal stopping, Flood 1949 → Chow et al. 1964)</sub></td>
+<td><img src="assets/kfilm/37%25法则_封面_1920x1080.jpg" width="100%"/><br/><sub><b>The 37% rule</b> — how many companies to look at before you decide (optimal stopping, Flood 1949 → Chow et al. 1964)</sub></td>
 <td><img src="assets/kfilm/幸存者偏差_封面_1920x1080.jpg" width="100%"/><br/><sub><b>Survivorship bias</b> — funds on the leaderboard are the planes that came back (Wald 1943, SPIVA 2024: 33% of funds survive 20 years)</sub></td>
 <td><img src="assets/kfilm/利率的形状_封面_1920x1080.jpg" width="100%"/><br/><sub><b>The shape of interest rates</b> — 1694 → 2026 in nine stations (Bank of England 8% → Volcker 20% → 0 → 3.75–4%)</sub></td>
 </tr></table>
