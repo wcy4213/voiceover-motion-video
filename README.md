@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="video-agent" width="100%"/></p>
 
+> I built this agent over five months of making short videos. I use it to turn content into hits. Since July it has made 66 videos for Douyin and Xiaohongshu (the best one passed 470K plays), plus the English TikTok and AI-presenter series I run. Every rule in it comes from a cut I sent back or a weekly data review. Most are about which openings keep people watching and which visuals get a video throttled. A few are just topics that never take off, however you edit them. Give it a topic and it handles everything from the script to the post copy, following those rules.
+
 <h3 align="center">An all-round social-media video agent for Claude Code.<br/>Give it a topic. Get back a finished video for Douyin, Xiaohongshu, TikTok or YouTube.</h3>
 
 <p align="center">
@@ -13,7 +15,7 @@
 
 <p align="center">
   <b>English</b> · <a href="README.zh-CN.md">简体中文</a> &nbsp;|&nbsp;
-  <a href="#what-it-made">Showcase</a> · <a href="#quick-start">Quick start</a> · <a href="#seven-visual-skins">Skins</a> · <a href="#motionkit">Engine</a> · <a href="#ai-digital-humans--veo-31-gemini">Digital humans</a> · <a href="#knowledge-films-no-voiceover">Knowledge films</a> · <a href="agent/SKILL.md">Agent docs</a>
+  <a href="#what-it-made">Showcase</a> · <a href="#quick-start">Quick start</a> · <a href="#seven-visual-skins">Skins</a> · <a href="#motionkit">Engine</a> · <a href="#3d-breakdowns">3D</a> · <a href="#ai-digital-humans--veo-31-gemini">Digital humans</a> · <a href="#knowledge-films-no-voiceover">Knowledge films</a> · <a href="agent/SKILL.md">Agent docs</a>
 </p>
 
 **video-agent** is one Claude Code agent for every kind of short video a social account runs: motion-graphics explainers, 3D hero-shot breakdowns, real-footage openings, no-voiceover knowledge films, **AI digital-human series generated with Veo 3.1 (Gemini)**, illustrated character series, product demos and brand films, in 9:16, 3:4 and 16:9, Chinese and English. It runs the whole line: topic → script → voiceover → an explicit *decision layer* (format × visual skin × technique × per-line shot grammar) → text storyboard you approve → Remotion / three.js / Veo scenes → pacing, cover-dedupe and platform-compliance QA → render → publish kit → retention-curve feedback. Since July 2026 it has shipped 66 Chinese videos on Douyin and Xiaohongshu (platform data below) plus English TikTok and YouTube Shorts series. Code is language-agnostic; the agent docs are in Chinese.
@@ -140,6 +142,40 @@ export default {
 ```
 
 <p align="center"><img src="assets/kfilm/survivor_sheet.jpg" alt="survivorship contact sheet" width="100%"/></p>
+
+## 3D breakdowns
+
+Since late October every Chinese research video opens on a 3D hero shot and then runs as **one continuous camera move through real 3D props**. I switched to this after telling the agent the 2D cards' motion looked too simple.
+
+<table>
+<tr>
+<td width="33%"><img src="assets/3d/memstock1026.gif" width="100%"/><br/><sub><b>Samsung & SK Hynix at 3× P/E</b> · chips stacked into a building, camera pushes in</sub></td>
+<td width="33%"><img src="assets/3d/antipo1027.gif" width="100%"/><br/><sub><b>Anthropic S-1</b> · the filing as a book, loss = 5× revenue on the cover</sub></td>
+<td width="33%"><img src="assets/3d/nasdaq1103.gif" width="100%"/><br/><sub><b>Nasdaq −10%</b> · AI blocks pile up and tip the seesaw</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="16%"><img src="assets/3d/boj1110.jpg" width="100%"/><br/><sub>11-10 · BOJ hike</sub></td>
+<td width="16%"><img src="assets/3d/hedge1106.jpg" width="100%"/><br/><sub>11-06 · Where funds hid</sub></td>
+<td width="16%"><img src="assets/3d/midterm1105.jpg" width="100%"/><br/><sub>11-05 · Midterm losers</sub></td>
+<td width="16%"><img src="assets/3d/mrvl1103.jpg" width="100%"/><br/><sub>11-03 · Marvell deal</sub></td>
+<td width="16%"><img src="assets/3d/orcl1029.jpg" width="100%"/><br/><sub>10-29 · Oracle $30B promise</sub></td>
+<td width="16%"><img src="assets/3d/msft1028.jpg" width="100%"/><br/><sub>10-28 · Microsoft preview</sub></td>
+</tr>
+</table>
+
+How it is built ([`motionkit/three/kit3d.jsx`](motionkit/three/kit3d.jsx), doctrine in [`agent/pipelines/motion/three-motion.md`](agent/pipelines/motion/three-motion.md#5-一镜到底-3d-拆解片2026-10-28-起)):
+
+- **Frame 0 is the hero shot and the cover**: 3D subject + extruded hard number + company logo, complete on the first frame. Motion starts on frame 1.
+- **One keyframed camera** (`camFromKeys`): lin / ease / whip segments; a whip only uses the last 12 frames of its segment so it never sweeps an empty table, and blur follows camera speed.
+- **Deterministic**: everything is a function of the frame number. No `useFrame`, clocks or unseeded random, so every render is identical.
+- **2D labels follow 3D objects** through `project()`. Chinese inside the 3D scene comes only from a heavy-weight subset font (digits, 亿, 万, %, $); every other line stays a 2D label.
+- **Textures load outside the canvas** and the canvas waits two animation frames before the first capture; skip either and frame 0 renders blank.
+- White studio look: transparent canvas, shadow catcher, room-environment reflections. Shake is rationed to real turning points, and the brand account later dropped it altogether.
+
+12 of these (white-studio version) went out between 10-27 and 11-10; median 1,762 Douyin plays, best 16K (Samsung & SK Hynix).
 
 ## How it works
 

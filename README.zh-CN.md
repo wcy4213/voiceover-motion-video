@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="video-agent" width="100%"/></p>
 
+> 这是我做了五个月短视频之后总结出来的 agent，专门用来把内容做成爆款。从 7 月到现在，它帮我在抖音、小红书做了 66 条（最高的一条后台播放 47 万），TikTok 上的英文号和 AI 数字人系列也是它在做。里面每一条规则，都来自我打回的版本或者每周的数据复盘。大多数讲的是什么开头留得住人、什么画面会被限流，也有几条记的是怎么剪都起不来的选题。给它一个选题，它就照这些规则，从稿子一直做到发布文案。
+
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b></p>
 
 <p align="center">
@@ -158,6 +160,42 @@
 对标 #vibe知识大赏 头部格式做的产品线：横屏 2–3 分钟、无口播、一行字幕即脚本、年份 HUD + 文献角标 + 片尾文献卡。`kfilm/` 引擎把一份 storyboard（约 60 行字幕 + 15 个场景对象，不写场景代码）同时渲成 1920×1080 和 1080×1920；皮肤 `museum`。三支样片的 storyboard 在 `kfilm/films/`，赛道调研结论在 `agent/expand.md` §F。
 
 <p align="center"><img src="assets/kfilm/survivor_sheet.jpg" alt="幸存者偏差 联系表" width="100%"/></p>
+
+<br/>
+
+## 3D 拆解片
+
+10 月底开始，中文投研片一律用 3D 英雄镜头开场，然后**一镜到底穿过真实的 3D 道具**讲完整条。起因是我嫌 2D 卡片的动效太简单。
+
+<table>
+<tr>
+<td width="33%"><img src="assets/3d/memstock1026.gif" width="100%"/><br/><sub><b>三星海力士 3 倍市盈率</b> · 芯片堆成大楼，镜头推进</sub></td>
+<td width="33%"><img src="assets/3d/antipo1027.gif" width="100%"/><br/><sub><b>Anthropic 招股书</b> · 招股书做成一本书，封面就是“亏损 = 收入×5”</sub></td>
+<td width="33%"><img src="assets/3d/nasdaq1103.gif" width="100%"/><br/><sub><b>纳指跌一成</b> · AI 积木越堆越高，压翻跷跷板</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="16%"><img src="assets/3d/boj1110.jpg" width="100%"/><br/><sub>11-10 · 日本加息</sub></td>
+<td width="16%"><img src="assets/3d/hedge1106.jpg" width="100%"/><br/><sub>11-06 · 机构怎么避险</sub></td>
+<td width="16%"><img src="assets/3d/midterm1105.jpg" width="100%"/><br/><sub>11-05 · 选举后谁跌了</sub></td>
+<td width="16%"><img src="assets/3d/mrvl1103.jpg" width="100%"/><br/><sub>11-03 · Marvell 收购</sub></td>
+<td width="16%"><img src="assets/3d/orcl1029.jpg" width="100%"/><br/><sub>10-29 · 甲骨文 300 亿承诺</sub></td>
+<td width="16%"><img src="assets/3d/msft1028.jpg" width="100%"/><br/><sub>10-28 · 微软财报前瞻</sub></td>
+</tr>
+</table>
+
+做法（代码 [`motionkit/three/kit3d.jsx`](motionkit/three/kit3d.jsx)，规范见 [`agent/pipelines/motion/three-motion.md`](agent/pipelines/motion/three-motion.md#5-一镜到底-3d-拆解片2026-10-28-起)）：
+
+- **第 0 帧就是英雄镜头，也是封面**：3D 主体 + 立体硬数字 + 公司 logo，第一帧就完整，第 1 帧才开始动。
+- **全片一台相机**（`camFromKeys`）：每段选匀速 / 缓入缓出 / 甩镜头；甩镜头只占这一段最后 12 帧，免得扫过空桌面，模糊量跟着镜头速度走。
+- **确定性渲染**：所有东西只跟帧号有关，不用 `useFrame`、时钟和无种子随机数，每次渲出来一模一样。
+- **2D 标注跟着 3D 物体走**（`project()`）。3D 里的中文只用粗体子集字体里的字（数字、亿、万、%、$），其余文字都走 2D 标注。
+- **贴图在画布外预加载**，画布挂上后再等两帧才截图；少一步第 0 帧就是空的。
+- 白色影棚质感：透明画布、阴影接收面、环境反射。震屏只留给真正的转折点，官号后来干脆去掉了。
+
+10-27 到 11-10 白底版一共发了 12 条，抖音播放中位 1,762，最高 1.6 万（三星海力士）。
 
 <br/>
 

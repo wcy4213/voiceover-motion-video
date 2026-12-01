@@ -64,3 +64,17 @@ import {ThreeStage, Bars3D, Globe3D} from '../motionkit/three/index.js';
 
 - **Globe3D**：全球市场开盘接力、资金流向、供应链分布、公司多地区营收
 - **Bars3D**：财报数据对比、市占率排名、多标的横向比较（需要比 2D 柱状图更有冲击力的那一拍，如"第二钩子"位）
+
+
+## 5. 一镜到底 3D 拆解片（2026-10-28 起）
+
+起因：用户看完 2D 卡片版说"动效太简单"。之后投研片正片默认 three.js 一镜到底 + 真 3D 道具 + 甩镜头 + 物理感，公共层是 `motionkit/three/kit3d.jsx`。
+
+- **开场 = 英雄镜头**：3D 主体 + 3D 硬数字 + 3D 企业 logo 直接当第 0 帧（第 0 帧即封面，必须完整），第 1 帧起镜头动。不用真人开场。
+- **镜头**：`camFromKeys(K, f, shakes)`，K 的第三项是进入该段的缓动（lin / ease / whip）；whip 只占该段最后 `WHIP_MAX=12` 帧；`blurFrom` 按镜头速度给模糊。
+- **确定性**：只依赖帧号 f，禁 `useFrame` / clock / 无种子随机。
+- **文字**：3D 里中文只用 `hanheavy-num` 子集里的字（数字 A–Z 万 亿 倍 天 季 年 零 . % $ × ≈ < >），其余中文走 2D 标注，用 `project()` 跟住 3D 物体。
+- **首帧空白坑**：贴图用 `useTex` 在画布外预加载（delayRender），`useCanvasReady` 等两帧 rAF 再放行截图。
+- **震屏配额**：只给真正的转折重音（amp ≥ `SHAKE_MIN`）；一次审片数出全片 37 次震屏，超配额。官号 2026-11-25 起完全不震，节奏靠内容动画。
+- **构图**：竖版内容区 y 330–1250，`OFFY=170` 把光心抬到 y≈790；白底影棚 = 透明画布 + shadowMaterial 接收面 + RoomEnvironment 反射。
+- 渲染加 `--gl=angle`。

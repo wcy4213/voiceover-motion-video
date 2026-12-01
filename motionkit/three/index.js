@@ -10,3 +10,4 @@ export {Coin3D} from './Coin3D.jsx';           // 抽象硬币翻转（无币种
 export {IsoCity3D} from './IsoCity3D.jsx';     // 等距数据城市：每栋楼一个数据点
 export {Particles3D} from './Particles3D.jsx'; // 粒子从散点聚合成球/环/网格
 export {Card3D} from './Card3D.jsx';           // 漂浮 3D 卡片/屏幕（贴图）
+export * as kit3d from './kit3d.jsx';    // one-shot 3D breakdown layer: camera keys, whip blur, project(), textures preloaded outside the canvas
