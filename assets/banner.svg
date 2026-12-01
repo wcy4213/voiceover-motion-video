@@ -1,24 +1,30 @@
 <svg width="1280" height="300" viewBox="0 0 1280 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Brand VI v2, combo 4: black bg, white type, lilac accent; faint royal-blue light only -->
   <defs>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#ffffff" fill-opacity="0.11"/></pattern>
-    <radialGradient id="glow" cx="78%" cy="50%" r="45%">
-      <stop offset="0%" stop-color="#6F00FF" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#6F00FF" stop-opacity="0"/>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#ffffff" fill-opacity="0.08"/></pattern>
+    <radialGradient id="glow" cx="80%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#143CBE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#143CBE" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1280" height="300" fill="#0B0B0D"/>
+  <rect width="1280" height="300" fill="#0B0B0F"/>
   <rect width="1280" height="300" fill="url(#dots)"/>
   <rect width="1280" height="300" fill="url(#glow)"/>
-  <!-- 涟漪母题 -->
-  <g stroke="#A050FF" fill="none" transform="translate(1010,150)">
-    <circle r="54" stroke-opacity="0.6" stroke-width="2.5"/>
-    <circle r="100" stroke-opacity="0.36" stroke-width="2.5"/>
-    <circle r="146" stroke-opacity="0.2" stroke-width="2.5"/>
-    <circle r="192" stroke-opacity="0.1" stroke-width="2.5"/>
-    <circle r="7" fill="#F9F339" stroke="none"/>
+  <!-- four frames = four aspect ratios / formats -->
+  <g fill="none" stroke="#C7B5FA" stroke-width="2.5">
+    <rect x="880" y="62" width="99" height="176" rx="10" stroke-opacity="0.95"/>
+    <rect x="996" y="90" width="90" height="120" rx="10" stroke-opacity="0.7"/>
+    <rect x="1103" y="110" width="142" height="80" rx="10" stroke-opacity="0.45"/>
   </g>
-  <!-- 声波 -->
-  <g fill="#7C9CFD">
+  <g fill="#D9CFFD">
+    <circle cx="929" cy="128" r="16" fill-opacity="0.9"/>
+    <rect x="905" y="152" width="48" height="58" rx="18" fill-opacity="0.9"/>
+    <rect x="1011" y="168" width="12" height="26" rx="2" fill-opacity="0.75"/>
+    <rect x="1029" y="150" width="12" height="44" rx="2" fill-opacity="0.75"/>
+    <rect x="1047" y="132" width="12" height="62" rx="2" fill-opacity="0.75"/>
+    <path d="M1160 135 l26 15 l-26 15 z" fill-opacity="0.6"/>
+  </g>
+  <g fill="#C7B5FA">
     <rect x="92"  y="138" width="7" height="40" rx="3.5" opacity="0.9"/>
     <rect x="108" y="118" width="7" height="80" rx="3.5" opacity="0.8"/>
     <rect x="124" y="98"  width="7" height="120" rx="3.5"/>
@@ -26,8 +32,8 @@
     <rect x="156" y="146" width="7" height="24" rx="3.5" opacity="0.6"/>
   </g>
   <g font-family="-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB',sans-serif">
-    <text x="196" y="150" font-size="58" font-weight="800" fill="#F2F0FF" letter-spacing="-1">video-agent</text>
-    <text x="196" y="192" font-size="20" fill="#B8B3C8">选题 → 脚本 → 决策 → 分镜 → Remotion → QC → 交付 · 一个 Claude Code agent 管全链路</text>
-    <text x="196" y="226" font-size="14" fill="#8E8A9B" letter-spacing="1">7 SKINS · 20 FORMATS · 3D / MG / SFX · 44 VIDEOS SHIPPED</text>
+    <text x="196" y="150" font-size="58" font-weight="800" fill="#FFFFFF" letter-spacing="-1">video-agent</text>
+    <text x="196" y="192" font-size="20" fill="#D9CFFD">全属性社交媒体视频 agent · 抖音 / 小红书 / TikTok / YouTube</text>
+    <text x="196" y="226" font-size="14" fill="#9A95AA" letter-spacing="1">MOTION · 3D · REAL FOOTAGE · KNOWLEDGE FILMS · VEO 3.1 DIGITAL HUMANS</text>
   </g>
 </svg>

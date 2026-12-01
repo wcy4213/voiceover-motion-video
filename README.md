@@ -1,21 +1,22 @@
 <p align="center"><img src="assets/banner.svg" alt="video-agent" width="100%"/></p>
 
-<h3 align="center">Tell Claude Code the topic. Get back a storyboard, a Remotion project, and a finished explainer video.</h3>
+<h3 align="center">An all-round social-media video agent for Claude Code.<br/>Give it a topic. Get back a finished video for Douyin, Xiaohongshu, TikTok or YouTube.</h3>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A050FF" alt="MIT"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E4DE2" alt="MIT"/></a>
   <a href="https://github.com/wcy4213/voiceover-motion-video/stargazers"><img src="https://img.shields.io/github/stars/wcy4213/voiceover-motion-video?style=flat&color=C7B5FA" alt="stars"/></a>
   <img src="https://img.shields.io/badge/Remotion-4.0.438-6E4DE2" alt="Remotion"/>
   <img src="https://img.shields.io/badge/Claude%20Code-skill-143CBE" alt="Claude Code skill"/>
-  <img src="https://img.shields.io/badge/shipped-66%20videos%20%2F%2018%20weeks-2ebd85" alt="66 videos"/>
+  <img src="https://img.shields.io/badge/Veo%203.1-digital%20humans-6E4DE2" alt="Veo 3.1"/>
+  <img src="https://img.shields.io/badge/shipped-66%20CN%20videos%20%2B%20TikTok%20series-2ebd85" alt="shipped"/>
 </p>
 
 <p align="center">
   <b>English</b> · <a href="README.zh-CN.md">简体中文</a> &nbsp;|&nbsp;
-  <a href="#what-it-made">Showcase</a> · <a href="#quick-start">Quick start</a> · <a href="#seven-visual-skins">Skins</a> · <a href="#motionkit">Engine</a> · <a href="#knowledge-films-no-voiceover">Knowledge films</a> · <a href="agent/SKILL.md">Agent docs</a>
+  <a href="#what-it-made">Showcase</a> · <a href="#quick-start">Quick start</a> · <a href="#seven-visual-skins">Skins</a> · <a href="#motionkit">Engine</a> · <a href="#ai-digital-humans--veo-31-gemini">Digital humans</a> · <a href="#knowledge-films-no-voiceover">Knowledge films</a> · <a href="agent/SKILL.md">Agent docs</a>
 </p>
 
-**video-agent** is one Claude Code agent for the whole short-video pipeline: script → voiceover → an explicit *decision layer* (format × visual skin × technique × per-line shot grammar) → text storyboard you approve → deterministic Remotion scenes → pacing / cover-dedupe / art-direction QA → render → publish kit → retention-curve feedback. It shipped 66 finance explainers in 18 weeks on Douyin and Xiaohongshu. Code is language-agnostic; the agent docs are in Chinese (the account it was built for is Chinese).
+**video-agent** is one Claude Code agent for every kind of short video a social account runs: motion-graphics explainers, 3D hero-shot breakdowns, real-footage openings, no-voiceover knowledge films, **AI digital-human series generated with Veo 3.1 (Gemini)**, illustrated character series, product demos and brand films, in 9:16, 3:4 and 16:9, Chinese and English. It runs the whole line: topic → script → voiceover → an explicit *decision layer* (format × visual skin × technique × per-line shot grammar) → text storyboard you approve → Remotion / three.js / Veo scenes → pacing, cover-dedupe and platform-compliance QA → render → publish kit → retention-curve feedback. Since July 2026 it has shipped 66 Chinese videos on Douyin and Xiaohongshu (platform data below) plus English TikTok and YouTube Shorts series. Code is language-agnostic; the agent docs are in Chinese.
 
 <table>
 <tr>
@@ -30,6 +31,9 @@
 
 ## What you can build
 
+- An **AI presenter series**: character sheet → Veo 3.1 seed shot → one 7 s Extend per script line, native voice, take QA by transcript + voice similarity ([`digital-human/`](digital-human/))
+- A data short for **TikTok / YouTube Shorts** in English, in your brand skin, with the cut-down 16:9 version for YouTube
+- A **3D breakdown** that opens on a hero shot (extruded number + logo + object) and runs as one continuous camera move
 - A 60–100 s vertical hot-take explainer from a voiceover MP3 (transcribe → align → storyboard → render)
 - A 2–3 min **horizontal knowledge film with no voiceover** — captions carry the script, year HUD + citation corner + reference card (the format that is exploding under Douyin's #vibe知识大赏 tag)
 - The same film in 9:16 and with English captions, from the same storyboard object
@@ -61,12 +65,54 @@ REMOTION_ENTRY_POINT=./skins/_showcase/index.jsx npx remotion still ./skins/_sho
 
 ## What it made
 
-<p align="center"><img src="assets/cover_wall.jpg" alt="66 covers" width="100%"/></p>
-<p align="center"><sub>Frame 0 of all 66 videos (frame 0 is the cover). The two blank purple tiles top-left are the July openings that got the account throttled for "batch-published homogeneous content" — the first-frame rules, cover dedupe and skin rotation all come from that.</sub></p>
+Newest first. Click a Douyin cover to open the post.
+
+### Douyin · Xiaohongshu (Chinese, 9:16)
+
+<table>
+<tr>
+<td width="25%"><a href="https://www.douyin.com/video/7712799692333108518"><img src="assets/showcase/zh_nvdagov1127.jpg" width="100%"/></a><br/><sub><b>11-27</b> · Will Washington backstop Nvidia?</sub></td>
+<td width="25%"><a href="https://www.douyin.com/video/7712047595945790746"><img src="assets/showcase/zh_dell1125.jpg" width="100%"/></a><br/><sub><b>11-25</b> · PCs got pricier, so why is the PC maker losing?</sub></td>
+<td width="25%"><a href="https://www.douyin.com/video/7711612992202247451"><img src="assets/showcase/zh_nflx1124.jpg" width="100%"/></a><br/><sub><b>11-24</b> · Netflix raised prices 8 times. Subscribers kept coming.</sub></td>
+<td width="25%"><a href="https://www.douyin.com/video/7711321876454280490"><img src="assets/showcase/zh_bf1123.jpg" width="100%"/></a><br/><sub><b>11-23</b> · Whose pocket does $10B of Black Friday land in?</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="https://www.douyin.com/video/7709781990454676746"><img src="assets/showcase/zh_thanks1119.jpg" width="100%"/></a><br/><sub><b>11-19</b> · Thanksgiving week: up 53 of 76 years</sub></td>
+<td width="25%"><a href="https://www.douyin.com/video/7706854178546568502"><img src="assets/showcase/zh_cpi1111.jpg" width="100%"/></a><br/><sub><b>11-11</b> · CPI beat, so why did stocks fall?</sub></td>
+<td width="25%"><a href="https://www.douyin.com/video/7701534428949974315"><img src="assets/showcase/zh_nvdameta1027.jpg" width="100%"/></a><br/><sub><b>10-28</b> · Nvidia puts $3B into Meta: money going in circles?</sub></td>
+<td width="25%"><a href="https://www.douyin.com/video/7701173666666581289"><img src="assets/showcase/zh_memstock1026.jpg" width="100%"/></a><br/><sub><b>10-27</b> · Samsung & SK Hynix at 3× P/E: where is the floor?</sub></td>
+</tr>
+</table>
+
+### TikTok (English, brand skin)
+
+<table>
+<tr>
+<td width="25%"><img src="assets/showcase/tt_moderna1127.jpg" width="100%"/><br/><sub><b>11-27</b> · Moderna +649% and still −54%</sub></td>
+<td width="25%"><img src="assets/showcase/tt_nuclear1126.jpg" width="100%"/><br/><sub><b>11-26</b> · Nuclear split: OKLO −83% vs CEG −38%</sub></td>
+<td width="25%"><img src="assets/showcase/tt_cagr1125.jpg" width="100%"/><br/><sub><b>11-25</b> · MSFT vs NVDA: 27 years vs 6 years</sub></td>
+<td width="25%"><img src="assets/showcase/tt_chatgpt1124.jpg" width="100%"/><br/><sub><b>11-24</b> · Same question, ChatGPT vs Bobby AI</sub></td>
+</tr>
+</table>
+
+### AI digital humans · Veo 3.1 (Gemini)
+
+Presenter, room and voice are all generated by Veo 3.1; the agent writes the script and chains one Extend per line, then lays data cards on top. How it is built and what each rejected cut taught us: [`digital-human/`](digital-human/README.md).
+
+<table>
+<tr>
+<td width="25%"><a href="assets/digital-human/bankerdad1127.mp4"><img src="assets/digital-human/bankerdad1127.gif" width="100%"/></a><br/><sub><b>Banker Dad</b> · 11-27 · dialogue with an off-camera daughter · <a href="assets/digital-human/bankerdad1127.mp4">MP4 with sound</a></sub></td>
+<td width="25%"><a href="assets/digital-human/vince1119.mp4"><img src="assets/digital-human/vince1119.gif" width="100%"/></a><br/><sub><b>Vince</b> · 11-19 · webcam explainer + data cards · <a href="assets/digital-human/vince1119.mp4">MP4 with sound</a></sub></td>
+<td width="25%"><a href="assets/digital-human/walt1119.mp4"><img src="assets/digital-human/walt1119.gif" width="100%"/></a><br/><sub><b>Walt on Wall St</b> · 11-19 · street interview · <a href="assets/digital-human/walt1119.mp4">MP4 with sound</a></sub></td>
+<td width="25%"><a href="assets/digital-human/whatif1029.mp4"><img src="assets/digital-human/whatif1029.gif" width="100%"/></a><br/><sub><b>What If</b> · 10-29 · backtest host · <a href="assets/digital-human/whatif1029.mp4">MP4 with sound</a></sub></td>
+</tr>
+</table>
+
+### Numbers
 
 <p align="center"><img src="assets/dashboard.png" alt="dashboard" width="100%"/></p>
 
-Creator-dashboard snapshot as of 2026-11-29 (plays are back-end plays, not the public counter). Same account, same pipeline: the **education line out-pulls the hot-take line 8×** in median Douyin plays (8,035 vs 996). The videos that blew up all share "one counter-intuitive number + a historical pattern"; Xiaohongshu only rewards "a page worth saving". From October the openings moved to 3D hero shots (12 videos, median 1,762) and real footage (6 videos, median 764). Neither caught the September notebook skin (11 videos, median 11,949), but that batch was almost all education topics, so the gap is more about topic than look. The full 66-row table with links and per-platform numbers is in the [Chinese README](README.zh-CN.md#66-支成片) and [`assets/videos.json`](assets/videos.json).
+Creator-dashboard snapshot as of 2026-11-29 (plays are back-end plays, not the public counter). Same account, same pipeline: the **education line out-pulls the hot-take line 8×** in median Douyin plays (8,035 vs 996). The videos that blew up all share "one counter-intuitive number + a historical pattern"; Xiaohongshu only rewards "a page worth saving". From October the openings moved to 3D hero shots (12 videos, median 1,762) and real footage (6 videos, median 764). Neither caught the September notebook skin (11 videos, median 11,949), but that batch was almost all education topics, so the gap is more about topic than look. The full table (every video, newest first, links and per-platform numbers) is in the [Chinese README](README.zh-CN.md#66-支成片) and [`assets/videos.json`](assets/videos.json).
 
 ### Knowledge films (no voiceover)
 
@@ -150,7 +196,7 @@ We use `remotion-dev/skills` ourselves (pinned to the commit matching Remotion 4
 
 ## A note from the author
 
-This started as one skill that turned an MP3 into a motion-graphics video. Eighteen weeks and 66 videos later the hard part was never the rendering — it was deciding what each video should be, keeping consecutive videos from looking the same, and finding out *from the data* what actually held viewers. Everything in `agent/` is the written-down version of those arguments: rules carry the date they were learned. The repository is the public version of a live production line, so some internal files (the dated rejection log, script corpora, vendor docs, licensed fonts) are not distributed; `agent/rules/requirements.md` explains what is missing and why.
+This started as one skill that turned an MP3 into a motion-graphics video. Eighteen weeks and 66 Chinese videos later (plus the English TikTok and digital-human series) the hard part was never the rendering — it was deciding what each video should be, keeping consecutive videos from looking the same, and finding out *from the data* what actually held viewers. Everything in `agent/` is the written-down version of those arguments: rules carry the date they were learned. The repository is the public version of a live production line, so some internal files (the dated rejection log, script corpora, vendor docs, licensed fonts) are not distributed; `agent/rules/requirements.md` explains what is missing and why.
 
 ## Repository
 
@@ -158,7 +204,8 @@ This started as one skill that turned an MP3 into a motion-graphics video. Eight
 agent/        Claude Code skill — SKILL.md entry · decide.md · craft/ (formats · retention · art-direction · skins · fonts-license) · pipelines/ · script/ · scripts/
 motionkit/    shared components + demos          skins/      7 contract skins + _showcase
 kfilm/        knowledge-film engine + 3 films    public/     OFL fonts · synthesized SFX · brand logos
-template/     minimal standalone Remotion project (v1 example)       assets/   README images · 66 covers · videos.json
+digital-human/ Veo 3.1 seed shot · Extend chain · take QA · same-room voice mix
+template/     minimal standalone Remotion project (v1 example)       assets/   README images · covers · videos.json
 ```
 
 ## Changelog
